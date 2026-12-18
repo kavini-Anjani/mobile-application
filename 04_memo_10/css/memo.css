@@ -189,3 +189,40 @@ table tr {
   background: rgb(216, 27, 141);
   cursor: pointer; /*カーソルをポインターの形（かたち）にする*/
 }
+
+/*******************************************************/
+/* SweetAlert Message Box Background Image             */
+/*******************************************************/
+
+.swal2-popup {
+  background-image: url("../img/img.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  border: 3px solid rgb(212, 189, 212);
+  border-radius: 15px;
+}
+
+/* Message title */
+.swal2-title {
+  color: rgb(60, 9, 85) !important;
+}
+
+/* Message text */
+.swal2-html-container {
+  color: rgb(51, 58, 157) !important;
+}
+
+/* OK button */
+.swal2-confirm {
+  background-color: rgb(217, 84, 150) !important;
+  color: white !important;
+  border-radius: 8px !important;
+}
+
+/* Cancel button */
+.swal2-cancel {
+  background-color: rgb(120, 120, 120) !important;
+  color: white !important;
+  border-radius: 8px !important;
+}

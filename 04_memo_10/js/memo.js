@@ -1,5 +1,34 @@
 "use strict";
 
+// Sound files
+const okSound = new Audio("sound/ok.mp3");
+const cancelSound = new Audio("sound/delete.mp3");
+const buttonSound = new Audio("sound/save.mp3");
+
+// OK sound
+function playOkSound() {
+  okSound.currentTime = 0;
+  okSound.play().catch(function (error) {
+    console.log(error);
+  });
+}
+
+// Cancel sound
+function playCancelSound() {
+  cancelSound.currentTime = 0;
+  cancelSound.play().catch(function (error) {
+    console.log(error);
+  });
+}
+
+// Button sound
+function playButtonSound() {
+  buttonSound.currentTime = 0;
+  buttonSound.play().catch(function (error) {
+    console.log(error);
+  });
+}
+
 window.addEventListener(
   "DOMContentLoaded",
   function () {
@@ -13,11 +42,38 @@ window.addEventListener(
       allClearLocalStorage();
       selectTable();
       trashDelete();
+
+      // Button sounds
+      document
+        .getElementById("save")
+        .addEventListener("click", playButtonSound);
+
+      document
+        .getElementById("select")
+        .addEventListener("click", playButtonSound);
+
+      document.getElementById("del").addEventListener("click", playButtonSound);
+
+      document
+        .getElementById("allClear")
+        .addEventListener("click", playButtonSound);
+
+      // SweetAlert OK and Cancel sounds
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".swal2-confirm")) {
+          playOkSound();
+        }
+
+        if (e.target.closest(".swal2-cancel")) {
+          playCancelSound();
+        }
+      });
     }
   },
   false
 );
 
+// Save
 function saveLocalStorage() {
   const save = document.getElementById("save");
 
@@ -80,6 +136,7 @@ function saveLocalStorage() {
   );
 }
 
+// Delete
 function delLocalStorage() {
   const del = document.getElementById("del");
 
@@ -137,6 +194,7 @@ function delLocalStorage() {
   );
 }
 
+// Trash icon delete
 function trashDelete() {
   const table1 = document.getElementById("table1");
 
@@ -144,6 +202,7 @@ function trashDelete() {
     "click",
     function (e) {
       if (e.target.classList.contains("trash")) {
+        playCancelSound();
         const tr = e.target.closest("tr");
 
         const key = tr.cells[1].textContent;
@@ -167,7 +226,12 @@ function trashDelete() {
 
             Swal.fire({
               title: "Memo app",
-              html: "削除（delete）しました。",
+              html:
+                "LocalStorageから<br>「" +
+                key +
+                " " +
+                value +
+                "」<br>を削除（delete）しました。",
               type: "success",
               allowOutsideClick: false,
             });
@@ -179,6 +243,7 @@ function trashDelete() {
   );
 }
 
+// All Clear
 function allClearLocalStorage() {
   const allClear = document.getElementById("allClear");
 
@@ -218,6 +283,7 @@ function allClearLocalStorage() {
   );
 }
 
+// Select
 function selectTable() {
   const select = document.getElementById("select");
 
@@ -232,6 +298,7 @@ function selectTable() {
   );
 }
 
+// Select CheckBox
 function selectCheckBox(mode) {
   let w_cnt = 0;
 
@@ -283,6 +350,7 @@ function selectCheckBox(mode) {
   }
 }
 
+// View Storage
 function viewStorage() {
   const list = document.getElementById("list");
 
