@@ -158,7 +158,7 @@ i {
 
 /* Timer hidden while running */
 .timer-fontColor_hidden {
-  color: #1d1534 !important;
+  color: transparent !important;
   text-shadow: none !important;
 }
 
